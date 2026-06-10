@@ -1,0 +1,76 @@
+═══════════════════════════════════════════════════════════
+              ProctorAI — Setup & Run Guide
+═══════════════════════════════════════════════════════════
+
+WHAT'S NEW IN THIS VERSION
+───────────────────────────
+✅ OpenRouter AI (free model: mistral-7b-instruct)
+✅ Proper Welcome page with company branding
+✅ Face detection (no face / multiple faces)
+✅ Phone/screen glow detection
+✅ Strict cheating report (HIGH / MEDIUM / LOW risk)
+✅ Smart scoring: MCQ strict, text = partial marks
+✅ Text-to-Speech (AI questions read aloud)
+✅ All files under 150 lines
+
+
+STEP 1 — BACKEND SETUP
+───────────────────────
+cd backend
+
+# Create virtual environment
+python3 -m venv venv
+source venv/bin/activate       # Windows: venv\Scripts\activate
+
+# Install packages
+pip install -r requirements.txt
+
+# Configure .env — ADD YOUR OpenRouter KEY HERE:
+# Edit backend/.env and set:
+#   OPENROUTER_API_KEY=your_key_here
+# Get free key at: https://openrouter.ai/keys
+
+# Run backend
+python app.py
+# Runs on: http://localhost:5000
+# Admin login: admin / admin123
+
+
+STEP 2 — FRONTEND SETUP
+────────────────────────
+cd frontend
+
+npm install
+npm run dev
+# Runs on: http://localhost:3000
+
+
+STEP 3 — USAGE
+───────────────
+1. Open http://localhost:3000
+2. Admin panel → http://localhost:3000/admin/login
+3. Add candidates + questions in admin dashboard
+4. Candidates go to http://localhost:3000 to take exam
+
+EXAM MODES
+──────────
+• Static Exam  — MCQ / text questions, timer, proctored
+• AI Interview — Dynamic follow-up questions via OpenRouter
+
+PROCTORING FEATURES
+────────────────────
+• Face detection (no face / multiple faces)
+• Phone/screen detection (brightness heuristic)
+• Tab switch detection
+• All events logged to database
+• Risk report: HIGH / MEDIUM / LOW per candidate
+
+SCORING
+────────
+• MCQ: 1 point if exact match, 0 if wrong
+• Text: Partial marks based on keyword matching
+• AI interview: Evaluated by OpenRouter AI
+
+NOTE: Face detection loads face-api.js models from CDN.
+First exam may take ~10s to load models.
+═══════════════════════════════════════════════════════════
